@@ -88,7 +88,7 @@ a{color:inherit;text-decoration:none}
   box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 0 46px rgba(255,192,30,.55),0 26px 44px -22px #000}
 .hero-stage .h3obj{left:50%;bottom:12%;width:150px;height:16px;transform:translateX(-50%);border-radius:99px;
   background:radial-gradient(ellipse at 50% 50%,rgba(255,192,30,.35),transparent 70%);filter:blur(4px);animation:none}
-@media (max-width:860px){.hero-stage{height:34%;width:170vw}.hero-stage .h1obj{left:6%;width:70px;height:90px}.hero-stage .h2obj{right:8%;width:58px;height:58px}}
+@media (max-width:860px){.hero-stage{height:36%;width:100vw}.hero-stage .h1obj{left:7%;bottom:30%;width:62px;height:80px}.hero-stage .h2obj{right:7%;bottom:38%;width:52px;height:52px}.hero-stage .h3obj{bottom:16%}}
 @keyframes floorDrift{to{background-position:0 74px,74px 0}}
 
 .hero-inner{position:relative;z-index:3;text-align:center;padding-inline:22px}
@@ -204,7 +204,8 @@ h2 .hl{color:var(--gold)}
   transform:translate(-50%,-50%) rotate(-45deg);border-left:7px solid var(--gold);border-bottom:7px solid var(--gold);
   border-radius:2px}
 .obj.card{width:120px;height:82px;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);
-  border-radius:14px}
+  border-radius:14px;
+  background:linear-gradient(160deg,#ffffff 0%,#e6edff 46%,#b7c8f2 100%)}
 .obj.card::before{content:"";position:absolute;inset:16px 18px auto;height:8px;border-radius:99px;
   background:rgba(18,51,155,.30);box-shadow:0 18px 0 rgba(18,51,155,.20)}
 .chip3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);width:44px;height:44px;
@@ -618,8 +619,8 @@ footer a{color:#a9b8de}
   for(var i=0;i<DOTS;i++){ var d=document.createElement('i'); dotsBox.appendChild(d); dotEls.push(d); }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){
-      es.forEach(function(e){ dotsBox.classList.toggle('on', e.isIntersecting); });
-    }, {threshold:0}).observe(document.getElementById('story'));
+      es.forEach(function(e){ dotsBox.classList.toggle('on', e.intersectionRatio > 0.03); });
+    }, {threshold:[0,0.05,0.2]}).observe(document.getElementById('story'));
   }
 
   /* ---------- scrollytelling ---------- */
