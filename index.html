@@ -307,12 +307,12 @@ footer a{color:#a9b8de}
 /* mobile */
 @media (max-width:860px){
   .story-grid{grid-template-columns:1fr;gap:16px}
-  .stage-col{position:sticky;top:64px;height:44svh;z-index:1}
+  .stage-col{position:sticky;top:64px;height:42svh;z-index:1}
   .stage{border-radius:20px}
   .scene .stack{transform:scale(.82)}
   .steps{gap:22px;padding-block:2vh 16vh}
   .step{padding:20px 18px}
-  #dots{top:10px}
+  #dots{top:auto;bottom:14px}
   .band-track{animation-duration:20s}
   .counters{gap:8px}
   .counter{min-width:92px;padding:11px 12px}
@@ -705,7 +705,7 @@ footer a{color:#a9b8de}
   }
 
   /* ---------- one scroll handler (rAF throttled) ---------- */
-  var ticking = false, stepTops = [], storyStart = 0, storyEnd = 0;
+  var ticking = false, stepTops = [], storyStart = 0, storyEnd = 0, stageBottomPx = 0;
   function measure(){
     var st = document.getElementById('steps');
     var r = st.getBoundingClientRect();
@@ -716,6 +716,7 @@ footer a{color:#a9b8de}
     });
     storyStart = top;
     storyEnd = top + st.offsetHeight;
+    stageBottomPx = stage.getBoundingClientRect().height + (isSmall ? 64 : 96);
   }
 
   function onScroll(){
@@ -730,7 +731,7 @@ footer a{color:#a9b8de}
 
     // scene from the last step whose top passed the mid line
     if(!reduce){
-      var line = y + window.innerHeight*0.5, best = 0;
+      var line = y + (isSmall ? Math.max(stageBottomPx + 24, window.innerHeight*0.5) : window.innerHeight*0.5), best = 0;
       for(var k=0;k<stepTops.length;k++){ if(stepTops[k] <= line) best = k; }
       setScene(best);
       // subtle board tilt following scroll inside story
